@@ -51,9 +51,13 @@ stats = safe(g.get_stats, today)
 if stats:
     if stats.get("restingHeartRate") is not None:
         out["resting_hr"] = stats["restingHeartRate"]
-    bb = stats.get("bodyBatteryMostRecentValue")
+    # The charge at wake-up says how recovered the night left you. The current value only
+    # falls during the day, so an afternoon sync used to read as a bad recovery.
+    bb = stats.get("bodyBatteryAtWakeTime")
     if bb is None:
         bb = stats.get("bodyBatteryHighestValue")
+    if bb is None:
+        bb = stats.get("bodyBatteryMostRecentValue")
     if bb is not None:
         out["body_battery"] = bb
     if stats.get("averageStressLevel") is not None and stats["averageStressLevel"] >= 0:

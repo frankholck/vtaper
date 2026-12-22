@@ -161,7 +161,7 @@ function compressPhoto(file) {
   });
 }
 
-/* ============ V-TAPER COACH 2.0 — 4-Expert Consensus Program v2.0 ============ */
+/* ============ V-TAPER COACH 3.0 — Program v3 ============ */
 
 const C = {
   bg: "#07090C", surface: "#11161D", card: "#171D26", border: "#3C4859",
@@ -174,7 +174,7 @@ const PROGRAM = {
     title: "PUSH", sub: "Shoulders First", sets: 19, mins: "50\u201355", color: C.amber,
     ex: [
       { name: "Seated DB Overhead Press", s: 4, reps: "8\u201310", score: 9, tempo: "2s up \u00b7 2s down", yt: "qEwKCR5JCog", cue: "Push the ceiling away. First exercise gets the best neural drive." },
-      { name: "Cable Lateral Raise (Behind Back)", s: 4, reps: "12\u201315", score: 10, tempo: "1s up \u00b7 3s DOWN", ecc: true, lat: true, yt: "6TQGV_RqsEI", cue: "Constant tension at the bottom. The 3-sec negative is where growth happens. ~45s TUT per set." },
+      { name: "Cable Lateral Raise (Behind Back)", s: 4, reps: "12\u201315", score: 10, tempo: "1s up \u00b7 3s DOWN", ecc: true, lat: true, yt: "6TQGV_RqsEI", cue: "Constant tension at the bottom. Lower under control." },
       { name: "Incline DB Press", s: 4, reps: "8\u201310", score: 8, tempo: "2s up \u00b7 2s down", yt: "8iPEnn-ltC8", cue: "Bench at 30\u201335\u00b0. Upper-chest shelf only \u2014 no flat pressing in this program." },
       { name: "Cable Flye (Low-to-High)", s: 3, reps: "12\u201315", score: 6, tempo: "squeeze 1s at top", cue: "Upper chest from a second angle. Cable = tension through the whole arc." },
       { name: "Overhead Tricep Extension (Cable)", s: 4, reps: "10\u201312", score: 8, tempo: "2s down \u00b7 2s up", cue: "Long head \u2014 the biggest, most visible tricep head. Full stretch overhead." },
@@ -198,14 +198,14 @@ const PROGRAM = {
       { name: "Back Extension (Hammer Strength)", s: 3, reps: "10\u201312", score: 7, tempo: "3s down \u00b7 1s hold \u00b7 2s up", since: "2026-10-14", was: "Romanian Deadlift", cue: "Replaces the Romanian Deadlift: hamstrings and glutes without a barbell loading the spine. Log the added plate weight, or 0 for bodyweight." },
       { name: "Walking Lunges", s: 3, reps: "12/leg", score: 6, tempo: "steady pace", yt: "L8fvypPrzzs", cue: "Best single exercise for glute activation. Bonus calorie burn." },
       { name: "Hanging Leg Raises", s: 4, reps: "12\u201315", score: 9, tempo: "2s up \u00b7 2s down", yt: "Pr1ieGZ5atk", cue: "Tilt the pelvis FIRST, then curl it up. No swinging \u2014 straps if needed." },
-      { name: "Vacuum Practice", s: 3, reps: "30s hold", score: 10, tempo: "exhale \u00b7 draw in \u00b7 hold", yt: "RrSm1skOC7s", cue: "Cinches the waist 1\u20132cm independent of fat loss. On top of the daily 6 sets." },
+      { name: "Vacuum Practice", s: 3, reps: "30s hold", score: 10, tempo: "exhale \u00b7 draw in \u00b7 hold", yt: "RrSm1skOC7s", cue: "Core control practice. It does not burn waist fat." },
     ],
   },
   5: {
     title: "SHOULDER CAP + BACK", sub: "\u2b50 The Priority Day", sets: 22, mins: "55\u201360", color: C.amber, priority: true,
     ex: [
       { name: "Standing DB Lateral Raise (Lean-Away)", s: 5, reps: "12\u201315", score: 10, tempo: "1s up \u00b7 3s DOWN", ecc: true, lat: true, yt: "v_ZkxWzYnMc", cue: "Lean-away = maximum stretch at the bottom. Five sets. Caps are built here." },
-      { name: "Dumbbell Pullover", s: 4, reps: "10\u201312", score: 8, tempo: "3s stretch \u00b7 2s pull", yt: "FK4rHfWKEac", cue: "v2.0 pick: expands the ribcage at 190cm. Hips low, reach deep, pull with lats." },
+      { name: "Dumbbell Pullover", s: 4, reps: "10\u201312", score: 8, tempo: "3s stretch \u00b7 2s pull", yt: "FK4rHfWKEac", cue: "Hips low, reach deep, pull with lats." },
       { name: "Cable Lateral Raise (Behind Back)", s: 4, reps: "15\u201320", score: 10, tempo: "1s up \u00b7 3s DOWN", ecc: true, lat: true, yt: "6TQGV_RqsEI", cue: "Higher reps than Monday \u2014 metabolic stress. The burn IS the stimulus." },
       { name: "Machine Shoulder Press", s: 3, reps: "10\u201312", score: 7, tempo: "2s up \u00b7 2s down", yt: "Wqq43dKoG2Q", cue: "Use the machine for stable, controlled reps. Stop with 1\u20132 clean reps in reserve, even on GREEN days." },
       { name: "Reverse Pec Deck", s: 3, reps: "15\u201320", score: 7, tempo: "2s squeeze", yt: "5YK4bgzXDp0", cue: "10+ weekly rear-delt sets. Wide from every angle." },
@@ -223,17 +223,82 @@ const PROGRAM = {
       { name: "Hammer Curls", s: 3, reps: "10\u201312", score: 7, tempo: "2s up \u00b7 2s down", cue: "Brachialis \u2014 pushes the arm wider from the front." },
     ],
   },
+  /* ---- v3: three full-body sessions built around width. Each one trains back, side delts, chest or shoulders, and legs,
+     so a missed session never leaves a muscle untrained. `core` exercises make up the 30-minute version. ---- */
+  11: {
+    title: "SESSION A", sub: "Back width + upper chest", mins: "60\u201370", color: C.ice,
+    ex: [
+      { name: "Weighted Pull-Ups", s: 4, reps: "6\u20138", bw: true, core: true, pri: true, rest: 150, tempo: "controlled", cue: "Main width lift, so it goes first. Use assistance if you cannot get 6 clean reps; add weight once every set reaches 8." },
+      { name: "Incline DB Press", s: 3, reps: "8\u201310", core: true, rest: 120, tempo: "2s down \u00b7 press", yt: "8iPEnn-ltC8", cue: "Bench at 30\u201335\u00b0 for the upper-chest shelf." },
+      { name: "Cable Lateral Raise (Behind Back)", s: 4, reps: "12\u201315", core: true, pri: true, lat: true, tempo: "controlled both ways", yt: "6TQGV_RqsEI", cue: "Side delts are trained in all three sessions. Take the last set to about one rep short of failure." },
+      { name: "Leg Press or Hack Squat", s: 3, reps: "10\u201315", core: true, rest: 150, tempo: "2s down \u00b7 2s up", yt: "IZxyjW7MPJQ", cue: "Press through midfoot and breathe out on the effort; never hold your breath through a rep." },
+      { name: "Reverse Pec Deck", s: 3, reps: "12\u201315", tempo: "2s out \u00b7 1s hold", yt: "5YK4bgzXDp0", cue: "Rear delts, for width seen from the side and behind." },
+      { name: "Overhead Tricep Extension (Cable)", s: 2, reps: "10\u201312", tempo: "2s down \u00b7 2s up", cue: "Arms overhead puts the long head of the triceps under stretch." },
+    ],
+  },
+  12: {
+    title: "SESSION B", sub: "Shoulders + back thickness", mins: "60\u201370", color: C.amber,
+    ex: [
+      { name: "Seated DB Overhead Press", s: 3, reps: "8\u201310", core: true, rest: 120, tempo: "2s up \u00b7 2s down", yt: "qEwKCR5JCog", cue: "Breathe out as you press. Stop with 1\u20132 clean reps left." },
+      { name: "Chest-Supported T-Bar Row", s: 4, reps: "10\u201312", core: true, pri: true, rest: 120, tempo: "controlled", cue: "Chest on the pad keeps the lower back fresh." },
+      { name: "Standing DB Lateral Raise (Lean-Away)", s: 4, reps: "12\u201315", core: true, pri: true, lat: true, tempo: "controlled both ways", yt: "v_ZkxWzYnMc", cue: "Dumbbells and cables build side delts equally well. Use whichever is free and keep it strict." },
+      { name: "Back Extension (Hammer Strength)", s: 3, reps: "10\u201312", bw: true, core: true, tempo: "3s down \u00b7 1s hold \u00b7 2s up", cue: "Hamstrings and glutes. Log the added plate weight, or 0 for bodyweight." },
+      { name: "Incline DB Curl", s: 3, reps: "10\u201312", tempo: "2s up \u00b7 3s down", cue: "Upper arm stays behind the body for a full stretch." },
+      { name: "Hanging Leg Raises", s: 2, reps: "12\u201315", tempo: "2s up \u00b7 2s down", yt: "Pr1ieGZ5atk", cue: "Tilt the pelvis first, then curl it up. No swinging." },
+    ],
+  },
+  13: {
+    title: "SESSION C", sub: "Lats + shoulder caps", mins: "60\u201370", color: C.green,
+    ex: [
+      { name: "Wide-Grip Lat Pulldown", s: 4, reps: "10\u201312", core: true, pri: true, rest: 120, tempo: "controlled", cue: "Second width lift of the week. Full stretch at the top of every rep." },
+      { name: "Cable Lateral Raise (Behind Back)", s: 4, reps: "12\u201315", core: true, pri: true, lat: true, tempo: "controlled both ways", yt: "6TQGV_RqsEI", cue: "Same rep range as Session A, so the weights compare directly." },
+      { name: "Cable Flye (Low-to-High)", s: 3, reps: "12\u201315", core: true, tempo: "squeeze 1s at top", cue: "Upper chest without another heavy press." },
+      { name: "Walking Lunges", s: 3, reps: "10\u201312", core: true, rest: 120, tempo: "steady pace", yt: "L8fvypPrzzs", cue: "Count reps per leg." },
+      { name: "Face Pulls", s: 3, reps: "15\u201320", tempo: "2s squeeze", cue: "Elbows high at shoulder level." },
+      { name: "Hammer Curls", s: 2, reps: "10\u201312", tempo: "2s up \u00b7 2s down", cue: "Fills out the arm from the front." },
+    ],
+  },
+  14: {
+    title: "BONUS", sub: "Caps + arms, only if A, B and C are done", mins: "40\u201345", color: C.hot, extra: "OPTIONAL",
+    ex: [
+      { name: "Cable Lateral Raise (Behind Back)", s: 4, reps: "12\u201315", core: true, pri: true, lat: true, tempo: "controlled both ways", yt: "6TQGV_RqsEI", cue: "Straight sets. No drop sets needed." },
+      { name: "Straight-Arm Pulldown", s: 3, reps: "12\u201315", core: true, tempo: "2s down \u00b7 2s up", yt: "lueEJGjTuPQ", cue: "Lats without tiring the biceps first." },
+      { name: "EZ-Bar Curl", s: 3, reps: "8\u201310", core: true, tempo: "2s up \u00b7 2s down", cue: "Elbows pinned." },
+      { name: "Overhead Tricep Extension (Cable)", s: 3, reps: "10\u201312", core: true, tempo: "2s down \u00b7 2s up", cue: "Slow and deep." },
+      { name: "Reverse Pec Deck", s: 3, reps: "12\u201315", tempo: "2s out \u00b7 1s hold", yt: "5YK4bgzXDp0", cue: "Rear delts to finish." },
+    ],
+  },
+  15: {
+    title: "HOTEL", sub: "Dumbbells and a bench. Counts as a full session", mins: "45\u201350", color: C.ice, extra: "WHEN AWAY",
+    ex: [
+      { name: "One-Arm DB Row", s: 4, reps: "10\u201312", core: true, pri: true, rest: 90, tempo: "controlled", cue: "Pull the elbow towards the hip. Log the weight of one dumbbell; reps per arm." },
+      { name: "Incline DB Press", s: 3, reps: "8\u201310", core: true, rest: 120, tempo: "2s down \u00b7 press", yt: "8iPEnn-ltC8", cue: "If the dumbbells are too light, slow the lowering and take more reps." },
+      { name: "Standing DB Lateral Raise (Lean-Away)", s: 4, reps: "12\u201315", core: true, pri: true, lat: true, tempo: "controlled both ways", yt: "v_ZkxWzYnMc", cue: "Hold a door frame or bench for the lean." },
+      { name: "Bulgarian Split Squat", s: 3, reps: "10\u201312", core: true, rest: 120, tempo: "2s down \u00b7 2s up", cue: "Back foot on the bench. Count reps per leg." },
+      { name: "Dumbbell Pullover", s: 3, reps: "10\u201312", tempo: "3s stretch \u00b7 2s pull", yt: "FK4rHfWKEac", cue: "Lats, when there is no pulldown machine." },
+      { name: "Hammer Curls", s: 2, reps: "10\u201312", tempo: "2s up \u00b7 2s down", cue: "Strict, no swing." },
+    ],
+  },
 };
 
-/* Workouts are chosen freely; the numbers are the original weekday slots and stay as the
-   log identifiers so sessions already saved on the phone keep working. */
-const WORKOUTS = [1, 2, 3, 5, 6];
-const SHORT = { 1: "PUSH", 2: "PULL", 3: "LEGS", 5: "CAPS", 6: "ARMS" };
-const REST_NOTE = "Rest day: evening walk 40\u201345 min and sauna 15\u201320 min. No resistance training.";
+/* The keys are stored in every saved session, so they never change. 1-6 are the earlier five-workout split,
+   kept so old history stays readable and so the split can be switched back on under Plan. */
+const PLANS = {
+  v3: { list: [11, 12, 13, 14, 15], main: [11, 12, 13], target: 3 },
+  classic: { list: [1, 2, 3, 5, 6], main: [1, 2, 3, 5, 6], target: 5 },
+};
+const SHORT = { 1: "PUSH", 2: "PULL", 3: "LEGS", 5: "CAPS", 6: "ARMS", 11: "A", 12: "B", 13: "C", 14: "BONUS", 15: "HOTEL" };
+const REST_NOTE = "Take an easy walk instead of lifting.";
+/* Exercise name as it was on the day it was logged. */
+const exName = (day, i, date) => {
+  const ex = PROGRAM[day] && PROGRAM[day].ex[i];
+  return !ex ? null : ex.since && date < ex.since ? ex.was : ex.name;
+};
+const num = (v) => parseFloat(String(v == null ? "" : v).replace(",", "."));
 
 const FORM_GUIDES = {
   "Seated DB Overhead Press": ["Sit tall with back support, feet planted and ribs stacked over the pelvis.", "Start the dumbbells just outside shoulder width; press up and slightly inward without clanging them together.", "Lower under control until elbows are just below shoulder height. Avoid leaning back or shrugging."],
-  "Cable Lateral Raise (Behind Back)": ["Set the cable low, take the handle behind your body and step away until there is tension at the bottom.", "Lead with the elbow and raise in the shoulder blade's natural plane to about shoulder height.", "Keep the wrist quiet, shoulder down and torso still. Use the full 3-second lowering phase."],
+  "Cable Lateral Raise (Behind Back)": ["Set the cable low, take the handle behind your body and step away until there is tension at the bottom.", "Lead with the elbow and raise in the shoulder blade's natural plane to about shoulder height.", "Keep the wrist quiet, shoulder down and torso still. Lower under control."],
   "Incline DB Press": ["Set the bench to 30\u201335 degrees, plant the feet and keep shoulder blades gently back and down.", "Lower the dumbbells toward the upper chest with forearms vertical.", "Press up without bouncing, over-arching or letting the shoulders roll forward."],
   "Cable Flye (Low-to-High)": ["Set handles low, use a split stance and keep a small fixed bend in the elbows.", "Sweep the hands up and together toward upper-chest height.", "Pause for one second, then return slowly until the chest is stretched without the shoulders tipping forward."],
   "Overhead Tricep Extension (Cable)": ["Face away from the cable, brace the ribs down and point elbows forward.", "Let the forearms travel behind the head for a comfortable long-head stretch.", "Extend the elbows without moving the upper arms or arching the lower back."],
@@ -249,7 +314,7 @@ const FORM_GUIDES = {
   "Walking Lunges": ["Take a long, stable step and keep the whole front foot planted.", "Lower straight down while the front knee tracks over the toes.", "Push through the front midfoot to stand; keep the torso controlled rather than rushing."],
   "Hanging Leg Raises": ["Start with shoulders active and stop any swinging before the first rep.", "Exhale and tuck the pelvis first, then curl the knees or straight legs upward.", "Lower slowly without losing the pelvic tuck. Bend the knees if the lower back arches."],
   "Vacuum Practice": ["Perform standing, kneeling or on all fours with a long neutral spine.", "Exhale comfortably, then gently draw the lower abdomen inward without straining or breath-holding beyond comfort.", "Release slowly. Stop for dizziness, pain or pelvic-floor pressure."],
-  "Standing DB Lateral Raise (Lean-Away)": ["Hold a stable support, lean slightly away and let the dumbbell hang under the shoulder.", "Lead with the elbow and raise in the shoulder blade's natural plane.", "Stop near shoulder height and lower for three full seconds without shrugging."],
+  "Standing DB Lateral Raise (Lean-Away)": ["Hold a stable support, lean slightly away and let the dumbbell hang under the shoulder.", "Lead with the elbow and raise in the shoulder blade's natural plane.", "Stop near shoulder height and lower under control without shrugging."],
   "Dumbbell Pullover": ["Lie securely across or along the bench, feet planted, ribs down and elbows softly bent.", "Lower the dumbbell only to a comfortable lat stretch without flaring the ribs.", "Pull back over the chest using the lats; do not turn it into a triceps extension."],
   "Machine Shoulder Press": ["Adjust the seat so handles begin around ear or shoulder height and keep the back supported.", "Press smoothly with forearms roughly vertical and shoulders away from the ears.", "Lower for two seconds and stop before the shoulders roll forward."],
   "Straight-Arm Pulldown": ["Hinge slightly with arms long, elbows softly unlocked and ribs down.", "Sweep the bar toward the thighs by pulling from the armpits.", "Pause at the bottom and return until the lats stretch without the lower back arching."],
@@ -258,17 +323,20 @@ const FORM_GUIDES = {
   "Close-Grip Bench Press": ["Use a grip just inside shoulder width, feet planted and shoulder blades stable.", "Lower to the lower chest with elbows angled naturally, not pinned hard to the body.", "Press evenly without bouncing or letting wrists fold back."],
   "Incline DB Curl": ["Set a moderate incline and keep the shoulders touching the bench with arms hanging long.", "Curl while the upper arm stays behind the torso.", "Lower for three seconds to a comfortable stretch without forcing the elbow joint."],
   "Overhead Tricep Extension": ["Keep ribs down, elbows pointing forward and shoulders comfortable.", "Lower the weight behind the head while the upper arms remain still.", "Extend smoothly without flaring the elbows or arching the back."],
+  "One-Arm DB Row": ["Put one hand and knee on the bench with a flat back and the dumbbell hanging under the shoulder.", "Pull the elbow back towards the hip without twisting the torso.", "Lower until the lat is fully stretched. Finish all reps, then change sides."],
+  "Bulgarian Split Squat": ["Rest the back foot on a bench and step far enough forward to keep the whole front foot planted.", "Lower straight down with the front knee tracking over the toes.", "Push through the front midfoot. Use bodyweight first if balance is the limit."],
   "Hammer Curls": ["Hold the dumbbells with palms facing inward and stand tall.", "Curl with elbows by the ribs and wrists neutral.", "Lower under control to full extension without swinging."],
 };
 
 const HABITS = [
-  { id: "incline", label: "30-min incline walk post-training", detail: "10\u201312% \u00b7 4.5\u20135 km/h \u00b7 HR 120\u2013130" },
-  { id: "vacuums", label: "Vacuums \u2014 6 sets daily", detail: "20\u201330s holds. Free waist reduction." },
-  { id: "evewalk", label: "Evening walk 40\u201345 min", detail: "Easy pace, Zone 2 (~100\u2013110 bpm)" },
-  { id: "sauna", label: "Sauna 15\u201320 min", detail: "Optional relaxation if well hydrated and medically appropriate" },
+  { id: "protein", label: "Protein target hit", detail: "170\u2013200 g across the day, first at every meal" },
+  { id: "steps", label: "Walk: 8,000 steps", detail: "20\u201330 min after training or dinner usually covers it" },
+  { id: "bed", label: "In bed by 23:00, asleep before midnight", detail: "Recovery decides how hard you can train tomorrow" },
 ];
 
 const GOAL = { kg: 83, waist: 88, startKg: 87.5, startWaist: 93 };
+/* The sample file shipped with the first version could be auto-logged as a weigh-in. Leave it out of the trend. */
+const isSample = (b) => b.d === "2026-07-10" && b.kg === 86.4;
 
 const todayKey = () => {
   const d = new Date();
@@ -276,6 +344,8 @@ const todayKey = () => {
 };
 const dateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const dateKeyOffset = (days) => { const d = new Date(); d.setDate(d.getDate() + days); return dateKey(d); };
+const daysBetween = (a, b) => Math.round((new Date(`${b}T12:00:00`) - new Date(`${a}T12:00:00`)) / 864e5);
+const mondayOf = (k) => { const d = new Date(`${k}T12:00:00`); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dateKey(d); };
 const weekStartKey = () => dateKeyOffset(-((new Date().getDay() + 6) % 7));
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -317,22 +387,27 @@ function mergeStates(remote, local, preferLocal) {
   (b.body || []).forEach((e) => {
     if (!e || !e.d) return;
     const o = body[e.d] || {};
-    body[e.d] = { d: e.d, kg: e.kg != null ? e.kg : o.kg != null ? o.kg : null, waist: e.waist != null ? e.waist : o.waist != null ? o.waist : null };
+    body[e.d] = { d: e.d, kg: e.kg != null ? e.kg : o.kg != null ? o.kg : null, waist: e.waist != null ? e.waist : o.waist != null ? o.waist : null, sh: e.sh != null ? e.sh : o.sh != null ? o.sh : null };
   });
   out.body = Object.values(body).sort((x, y) => (x.d < y.d ? -1 : 1));
   return out;
 }
 
 /* Double progression: fill the rep range at one weight, then move up a step. */
-function nextTarget(ex, sets) {
+function nextTarget(ex, sets, gapDays = 0) {
   const m = /^(\d+)\u2013(\d+)$/.exec(ex.reps);
-  const logged = (sets || []).filter((s) => s && !isNaN(parseFloat(s.r)));
+  const logged = (sets || []).filter((s) => s && !isNaN(num(s.r)));
   if (!m || !logged.length) return null;
   const low = +m[1], top = +m[2];
-  const reps = logged.map((s) => parseFloat(s.r));
-  const ws = logged.map((s) => parseFloat(s.w)).filter((w) => !isNaN(w));
+  const reps = logged.map((s) => num(s.r));
+  const ws = logged.map((s) => num(s.w)).filter((w) => !isNaN(w));
   const same = ws.length && Math.min(...ws) === Math.max(...ws);
   const load = !ws.length ? "the same load" : same ? `${ws[0]} kg` : "the same weights";
+  if (gapDays >= 14) {
+    if (ex.bw) return { back: true, up: false, text: `${Math.round(gapDays / 7)} weeks since you last did this. Start with little or no added weight and build back over two sessions.` };
+    const back = ws.length && Math.max(...ws) > 0 ? ` (about ${Math.round(Math.max(...ws) * 0.9 * 2) / 2} kg)` : "";
+    return { back: true, up: false, text: `${Math.round(gapDays / 7)} weeks since you last did this. Start about 10% lighter${back} and build back over two sessions.` };
+  }
   if (logged.length >= Math.min(2, ex.s) && reps.every((r) => r >= top)) {
     return { up: true, text: `Every set reached ${top} reps. Go up one step${same ? ` from ${ws[0]} kg` : " in weight"} and build back up from ${low} reps.` };
   }
@@ -341,7 +416,8 @@ function nextTarget(ex, sets) {
 }
 
 function readiness(g, selfStatus = "normal") {
-  if (!g && selfStatus !== "wired") return null;
+  /* Before last night's sleep has synced, the other readings are leftovers from yesterday. Go by feel instead. */
+  if (g && g.sleep_score == null && g.sleep_hours == null) g = null;
   let pts = 0, n = 0;
   const reasons = [];
   if (g && g.sleep_score != null) {
@@ -365,29 +441,35 @@ function readiness(g, selfStatus = "normal") {
     if (g.stress > 50) reasons.push("high Garmin stress");
   }
 
-  const hardStop = g && (
-    (g.sleep_hours != null && g.sleep_hours < 5.5) ||
-    (g.body_battery != null && g.body_battery < 25) ||
-    (g.stress != null && g.stress >= 65) ||
-    (g.hrv != null && g.hrv_baseline != null && g.hrv < g.hrv_baseline * 0.8)
-  );
-  let level = hardStop || (!n && selfStatus === "wired") ? "RED" : (pts / Math.max(n, 1) >= 0.78 ? "GREEN" : pts / Math.max(n, 1) >= 0.5 ? "AMBER" : "RED");
+  /* One bad reading lowers the dose. It takes two to call off hard lifting. */
+  const alarms = !g ? 0 : [
+    g.sleep_hours != null && g.sleep_hours < 5.5,
+    g.body_battery != null && g.body_battery < 25,
+    g.stress != null && g.stress >= 65,
+    g.hrv != null && g.hrv_baseline != null && g.hrv < g.hrv_baseline * 0.8,
+  ].filter(Boolean).length;
+  const ratio = n ? pts / n : 1;
+  let level = alarms >= 2 || ratio < 0.4 ? "RED" : alarms || ratio < 0.75 ? "AMBER" : "GREEN";
   if (selfStatus === "wired") {
     reasons.unshift("you feel wired or drained");
     level = level === "GREEN" ? "AMBER" : "RED";
   }
 
+  if (level === "GREEN" && !n) return {
+    level: "BY FEEL", color: C.ice, rpe: "8\u20139", rir: "1\u20132", volume: "100%", rest: "90\u2013150 sec",
+    msg: "No Garmin reading from last night, so train as planned. If the first two sets feel heavier than last time, tap WIRED / DRAINED and the session shortens itself.", reasons,
+  };
   if (level === "GREEN") return {
-    level, color: C.green, rpe: "7\u20138", rir: "2\u20133", volume: "100%", rest: "90\u2013150 sec",
-    msg: "Good recovery signals. Complete the planned sets with clean reps and no grinding.", reasons,
+    level, color: C.green, rpe: "8\u20139", rir: "1\u20132", volume: "100%", rest: "90\u2013150 sec",
+    msg: "Good recovery signals. Do every planned set and stop with one or two clean reps left.", reasons,
   };
   if (level === "AMBER") return {
-    level, color: C.amber, rpe: "6\u20137", rir: "3\u20134", volume: "70\u201380%", rest: "120\u2013180 sec",
-    msg: "Use lighter loads, remove one set from each non-priority exercise and avoid failure or drop sets.", reasons,
+    level, color: C.amber, rpe: "7", rir: "3", volume: "\u22121 set", rest: "120\u2013180 sec",
+    msg: "The app has taken one set off every exercise except side delts. Hold last time\u2019s weights and leave about three reps in reserve.", reasons,
   };
   return {
-    level: "RED", color: C.hot, rpe: "RECOVERY", rir: "\u2014", volume: "0\u201340%", rest: "Easy pace",
-    msg: "Skip hard lifting. Choose an easy walk, mobility or a very short technique-only session if you feel well.", reasons,
+    level: "RED", color: C.hot, rpe: "6", rir: "4+", volume: "2/lift", rest: "Easy pace",
+    msg: "Best choice today is a walk and an early night. If you still want to train, the session is cut to the main lifts, two easy sets each.", reasons,
   };
 }
 
@@ -397,6 +479,7 @@ function VTaperCoach() {
   const [selDay, setSelDay] = useState(null);
   const [openEx, setOpenEx] = useState(null);
   const [openHist, setOpenHist] = useState(null);
+  const [shortMode, setShortMode] = useState(null); /* workout id shown in its 30-minute version */
   const [timer, setTimer] = useState(null);
   const [toast, setToast] = useState(null);
   const [garmin, setGarmin] = useState(null);
@@ -500,7 +583,7 @@ function VTaperCoach() {
     const existing = state.body.find((b) => b.d === tkNow);
     if (existing && existing.kg != null) return;
     const body = state.body.filter((b) => b.d !== tkNow);
-    body.push({ d: tkNow, kg: garmin.weight_kg, waist: existing ? existing.waist : null });
+    body.push({ d: tkNow, kg: garmin.weight_kg, waist: existing ? existing.waist : null, sh: existing && existing.sh != null ? existing.sh : null });
     body.sort((a, b) => (a.d < b.d ? -1 : 1));
     persist({ ...state, body });
   }, [state, garmin]);
@@ -666,14 +749,6 @@ function VTaperCoach() {
     return () => clearTimeout(timerRef.current);
   }, [timer]);
 
-  const week = useMemo(() => {
-    if (!state) return 1;
-    const start = new Date(state.startDate + "T00:00:00");
-    const now = new Date();
-    const w = Math.floor((now - start) / (7 * 864e5)) + 1;
-    return Math.min(Math.max(w, 1), 8);
-  }, [state]);
-
   if (!state) {
     return (
       <div style={{ minHeight: "100vh", background: C.bg, display: "flex", alignItems: "center", justifyContent: "center", color: C.dim, fontFamily: "system-ui" }}>
@@ -682,57 +757,106 @@ function VTaperCoach() {
     );
   }
 
-  const phase = week <= 4 ? "FOUNDATION" : "INTENSIFICATION";
   const tk = todayKey();
-  const effSets = (ex) => ex.s + (week >= 5 && ex.lat ? 1 : 0);
-  const plannedSets = (d) => PROGRAM[d].ex.reduce((a, e) => a + effSets(e), 0);
+  const plan = PLANS[state.split] || PLANS.v3;
+  const WORKOUTS = plan.list;
+  const goal = { ...GOAL, ...(state.goal || {}) };
+  const checkin = (state.checkins && state.checkins[tk]) || "normal";
+  const currentGarmin = garmin && garmin.date === tk ? garmin : null;
+  const recovery = readiness(currentGarmin, checkin);
+  const level = recovery ? recovery.level : "GREEN";
 
-  /* Flexible schedule: what was done when, what is still open this week, what to do next. */
+  /* Sets for one exercise today: the 30-minute version keeps the core lifts, AMBER takes a set off everything
+     but side delts, RED leaves two easy sets of the core lifts. */
+  const canShorten = (d) => PROGRAM[d].ex.some((e) => e.core);
+  const effSets = (ex, d, isShort) => {
+    const flexible = canShorten(d);
+    let n = ex.s;
+    if (isShort && flexible) n = ex.core ? Math.min(n, 3) : 0;
+    if (level === "RED") return flexible && !ex.core ? 0 : Math.min(n, 2);
+    if (level === "AMBER" && n && !ex.lat) n = Math.max(Math.min(n, 2), n - 1);
+    return n;
+  };
+  const isShortLog = (d) => {
+    const l = state.logs[findLogKey(state.logs, tk, d)];
+    return !!(canShorten(d) && (l ? l.short : shortMode === d));
+  };
+  const plannedSets = (d) => PROGRAM[d].ex.reduce((a, e) => a + effSets(e, d, isShortLog(d)), 0);
+  const minutes = (d) => (canShorten(d) && level === "RED" ? "25" : isShortLog(d) ? "30\u201335" : PROGRAM[d].mins);
+  const fullSets = (d) => PROGRAM[d].ex.reduce((a, e) => a + e.s, 0);
+
+  /* Flexible schedule: what was done when, what is still open this week, what to do next.
+     A session counts as done at 70% of the sets that were planned on the day it was logged. */
   const logKeys = Object.keys(state.logs).filter((k) => state.logs[k] && PROGRAM[state.logs[k].day]);
+  const isComplete = (l) => countDone(l) >= Math.ceil((l.plan || fullSets(l.day)) * 0.7);
   const wkStart = weekStartKey();
-  const lastDone = {}, weekDone = {}, weekDate = {}, todayDone = {};
+  const lastDone = {}, weekDone = {}, todayDone = {}, perWeek = {};
   const trainedDates = new Set();
   logKeys.forEach((k) => {
     const l = state.logs[k], d = logDate(k), n = countDone(l);
     if (!n || d > tk) return;
     trainedDates.add(d);
+    const full = isComplete(l);
     if (!lastDone[l.day] || d > lastDone[l.day]) lastDone[l.day] = d;
-    if (d >= wkStart && n >= (weekDone[l.day] || 0)) { weekDone[l.day] = n; weekDate[l.day] = d; }
-    if (d === tk) todayDone[l.day] = n;
+    if (d >= wkStart && (!weekDone[l.day] || n >= weekDone[l.day].n)) weekDone[l.day] = { n, date: d, full, of: l.plan || fullSets(l.day) };
+    if (d === tk) todayDone[l.day] = { n, full };
+    if (full) { const w = mondayOf(d); perWeek[w] = (perWeek[w] || 0) + 1; }
   });
-  const isComplete = (d, n) => n >= Math.ceil(plannedSets(d) * 0.7);
-  const suggested = WORKOUTS.reduce((best, d) => ((lastDone[d] || "") < (lastDone[best] || "") ? d : best), WORKOUTS[0]);
-  const openToday = WORKOUTS.find((d) => todayDone[d] && !isComplete(d, todayDone[d]));
-  const finishedToday = WORKOUTS.find((d) => todayDone[d]);
+  const weekCount = perWeek[wkStart] || 0;
+  const target = plan.target;
+  const recentWeeks = [...Array(8)].map((_, i) => perWeek[mondayOf(dateKeyOffset(-7 * (7 - i)))] || 0);
+  const suggested = plan.main.reduce((best, d) => ((lastDone[d] || "") < (lastDone[best] || "") ? d : best), plan.main[0]);
+  const todays = [...new Set([...WORKOUTS, ...Object.keys(todayDone).map(Number)])];
+  const openToday = todays.find((d) => todayDone[d] && !todayDone[d].full);
+  const finishedToday = todays.find((d) => todayDone[d]);
   const defaultDay = openToday || finishedToday || suggested;
   const activeDay = selDay || defaultDay;
-  const weekCount = WORKOUTS.filter((d) => weekDone[d] && isComplete(d, weekDone[d])).length;
+  const isShort = isShortLog(activeDay);
   let streak = 0;
   while (streak < 14 && trainedDates.has(dateKeyOffset(-(streak + 1)))) streak++;
 
-  /* Most recent earlier session of this workout in which this exercise was actually logged. */
+  /* Most recent earlier session in which this exercise was logged, whichever workout it was part of. */
   const lastEntry = (d, exIdx) => {
     let best = null;
-    const since = (PROGRAM[d].ex[exIdx] || {}).since;
+    const name = PROGRAM[d].ex[exIdx].name;
     logKeys.forEach((k) => {
       const l = state.logs[k], date = logDate(k);
-      if (l.day !== d || date >= tk || (since && date < since)) return;
-      const sets = (l.ex && l.ex[exIdx]) || [];
-      if (!sets.some((s) => s && (s.w || s.r))) return;
-      if (!best || date > best.date) best = { date, sets };
+      if (date >= tk) return;
+      PROGRAM[l.day].ex.forEach((_, i) => {
+        if (exName(l.day, i, date) !== name) return;
+        const sets = (l.ex && l.ex[i]) || [];
+        if (!sets.some((s) => s && (s.w || s.r))) return;
+        if (!best || date > best.date) best = { date, sets };
+      });
     });
     return best;
   };
 
+  /* Today's log for a workout, ready to change. The planned sets are stored with it so that a short or
+     reduced session still counts as done later. */
+  const editLog = (logs, d) => {
+    const key = writeLogKey(logs, tk, d);
+    const cur = logs[key] ? { ...logs[key], ex: { ...logs[key].ex } } : { day: d, ex: {}, ...(shortMode === d && canShorten(d) ? { short: true } : {}) };
+    cur.plan = plannedSets(d);
+    logs[key] = cur;
+    return cur;
+  };
+  const toggleShort = () => {
+    const next = !isShort;
+    setShortMode(next ? activeDay : null);
+    const key = findLogKey(state.logs, tk, activeDay);
+    if (!key) return;
+    const plan = PROGRAM[activeDay].ex.reduce((a, e) => a + effSets(e, activeDay, next), 0);
+    persist({ ...state, logs: { ...state.logs, [key]: { ...state.logs[key], short: next, plan } } });
+  };
+
   const setField = (exIdx, setIdx, field, val) => {
     const logs = { ...state.logs };
-    const key = writeLogKey(logs, tk, activeDay);
-    const cur = logs[key] ? { ...logs[key], ex: { ...logs[key].ex } } : { day: activeDay, ex: {} };
+    const cur = editLog(logs, activeDay);
     const arr = [...(cur.ex[exIdx] || [])];
     while (arr.length <= setIdx) arr.push({ w: "", r: "", done: false });
     arr[setIdx] = { ...arr[setIdx], [field]: val };
     cur.ex[exIdx] = arr;
-    logs[key] = cur;
     persist({ ...state, logs });
   };
 
@@ -742,9 +866,9 @@ function VTaperCoach() {
     const wasDone = arr[setIdx] && arr[setIdx].done;
     setField(exIdx, setIdx, "done", !wasDone);
     if (!wasDone) {
-      setTimer(state.restSec);
       const exercise = PROGRAM[activeDay].ex[exIdx];
-      const nSets = effSets(exercise);
+      setTimer(Math.max(state.restSec, exercise.rest || 0));
+      const nSets = effSets(exercise, activeDay, isShort);
       const finishing = [...Array(nSets)].every((_, i) => i === setIdx || (arr[i] && arr[i].done));
       if (finishing) {
         setOpenEx(null);
@@ -767,14 +891,12 @@ function VTaperCoach() {
 
   const copyPrevious = (exIdx, nSets, previous) => {
     const logs = { ...state.logs };
-    const key = writeLogKey(logs, tk, activeDay);
-    const cur = logs[key] ? { ...logs[key], ex: { ...logs[key].ex } } : { day: activeDay, ex: {} };
+    const cur = editLog(logs, activeDay);
     cur.ex[exIdx] = [...Array(nSets)].map((_, si) => ({
       w: previous[si] && previous[si].w != null ? previous[si].w : "",
       r: previous[si] && previous[si].r != null ? previous[si].r : "",
       done: false,
     }));
-    logs[key] = cur;
     persist({ ...state, logs });
     setToast("Previous weights copied");
     setTimeout(() => setToast(null), 1800);
@@ -821,33 +943,51 @@ function VTaperCoach() {
     }
   };
 
-  const addBody = (kg, waist) => {
-    if (!kg && !waist) return;
+  const addBody = (kg, waist, sh) => {
+    const v = { kg: num(kg), waist: num(waist), sh: num(sh) };
+    if (isNaN(v.kg) && isNaN(v.waist) && isNaN(v.sh)) return;
+    const old = state.body.find((b) => b.d === tk) || {};
+    const keep = (k) => (!isNaN(v[k]) ? v[k] : old[k] != null ? old[k] : null);
     const body = state.body.filter((b) => b.d !== tk);
-    body.push({ d: tk, kg: kg ? parseFloat(kg) : null, waist: waist ? parseFloat(waist) : null });
+    body.push({ d: tk, kg: keep("kg"), waist: keep("waist"), sh: keep("sh") });
     body.sort((a, b) => (a.d < b.d ? -1 : 1));
     persist({ ...state, body });
     setToast("Logged"); setTimeout(() => setToast(null), 1800);
   };
 
-  const lastBody = state.body.length ? state.body[state.body.length - 1] : null;
+  const bodyLog = state.body.filter((b) => !isSample(b));
+  const series = (k) => bodyLog.filter((b) => b[k]);
+  const newest = (k) => { const a = series(k); return a.length ? a[a.length - 1] : null; };
+  const lastOf = (k) => { const e = newest(k); return e ? e[k] : null; };
+  const lastBody = bodyLog.length ? { kg: lastOf("kg"), waist: lastOf("waist"), sh: lastOf("sh") } : null;
+  const lastKg = newest("kg");
+  const kgAge = lastKg ? daysBetween(lastKg.d, tk) : null;
+  /* Weight change per week over roughly the last month. */
+  const kgRate = (() => {
+    if (!lastKg) return null;
+    const from = series("kg").find((b) => { const n = daysBetween(b.d, lastKg.d); return n >= 14 && n <= 42; });
+    return from ? ((lastKg.kg - from.kg) / daysBetween(from.d, lastKg.d)) * 7 : null;
+  })();
+  const kgNote = !lastKg ? "No weigh-in yet. Two mornings a week is enough to see the trend."
+    : kgAge > 7 ? `Last weigh-in was ${daysAgo(lastKg.d)}. Two mornings a week is enough to see the trend.`
+    : kgRate == null ? "Keep weighing in. The weekly trend shows after two weeks."
+    : `${kgRate > 0 ? "+" : ""}${kgRate.toFixed(1)} kg a week over the last month. ${kgRate > -0.2 ? "Not dropping yet: tighten food before adding training." : kgRate < -1 ? "Faster than 1 kg a week risks muscle: eat a little more." : "Good pace: slow enough to keep muscle."}`;
   const day = PROGRAM[activeDay];
   const todayLog = state.logs[findLogKey(state.logs, tk, activeDay)] || null;
   const hero = PROGRAM[defaultDay];
-  const heroDone = todayDone[defaultDay] || 0;
-  const heroLabel = heroDone ? (isComplete(defaultDay, heroDone) ? "DONE TODAY" : "IN PROGRESS TODAY") : "NEXT UP";
+  const heroDone = todayDone[defaultDay] ? todayDone[defaultDay].n : 0;
+  const heroFull = !!(todayDone[defaultDay] && todayDone[defaultDay].full);
+  const heroLabel = heroDone ? (heroFull ? "DONE TODAY" : "IN PROGRESS TODAY") : "NEXT UP";
   const openWorkout = (d) => { setSelDay(d); setOpenEx(null); setTab("train"); window.scrollTo(0, 0); };
   const workoutStatus = (d) => {
-    const total = plannedSets(d);
-    if (todayDone[d]) return { color: C.green, text: `${isComplete(d, todayDone[d]) ? "\u2713 DONE TODAY" : "IN PROGRESS"} \u00b7 ${todayDone[d]}/${total} SETS` };
-    if (weekDone[d] && isComplete(d, weekDone[d])) return { color: C.green, text: `\u2713 DONE ${niceDay(weekDate[d]).toUpperCase()}` };
-    if (weekDone[d]) return { color: C.amber, text: `PARTIAL ${niceDay(weekDate[d]).toUpperCase()} \u00b7 ${weekDone[d]}/${total} SETS` };
-    return { color: C.hot, text: lastDone[d] ? `OPEN THIS WEEK \u00b7 LAST ${daysAgo(lastDone[d]).toUpperCase()}` : "OPEN THIS WEEK \u00b7 NOT LOGGED YET" };
+    const w = weekDone[d];
+    if (todayDone[d]) return { color: C.green, text: `${todayDone[d].full ? "\u2713 DONE TODAY" : "IN PROGRESS"} \u00b7 ${todayDone[d].n}/${plannedSets(d)} SETS` };
+    if (w && w.full) return { color: C.green, text: `\u2713 DONE ${niceDay(w.date).toUpperCase()}` };
+    if (w) return { color: C.amber, text: `PARTIAL ${niceDay(w.date).toUpperCase()} \u00b7 ${w.n}/${w.of} SETS` };
+    const since = lastDone[d] ? `LAST ${daysAgo(lastDone[d]).toUpperCase()}` : "NOT DONE YET";
+    if (PROGRAM[d].extra) return { color: C.dim, text: `${PROGRAM[d].extra} \u00b7 ${since}` };
+    return { color: weekCount >= target ? C.dim : C.hot, text: `OPEN THIS WEEK \u00b7 ${since}` };
   };
-  const checkin = (state.checkins && state.checkins[tk]) || "normal";
-  const currentGarmin = garmin && garmin.date === tk ? garmin : null;
-  const recovery = readiness(currentGarmin, checkin);
-
   const savedLabel = (t) => {
     const d = new Date(t);
     const hm = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
@@ -864,9 +1004,10 @@ function VTaperCoach() {
   };
 
   const trainedToday = Object.keys(todayDone).length > 0;
+  const maxStreak = plan === PLANS.v3 ? 2 : 3;
   const restHint = trainedToday ? null
-    : weekCount === WORKOUTS.length ? `All five workouts are done this week. ${REST_NOTE}`
-    : streak >= 3 ? `You have trained ${streak} days in a row. The plan is three days on, then a rest day. ${REST_NOTE}`
+    : weekCount >= target ? `All ${target} sessions are done this week. ${REST_NOTE} Anything more is a bonus.`
+    : streak >= maxStreak ? `You have trained ${streak} days in a row. A day between sessions lets the same muscles recover. ${REST_NOTE}`
     : null;
 
   const workoutRow = (d) => {
@@ -887,7 +1028,7 @@ function VTaperCoach() {
         </div>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
           {next && <div className="mono" style={{ display: "inline-block", fontSize: 10, fontWeight: 900, color: "#111", background: C.amber, borderRadius: 999, padding: "4px 9px", marginBottom: 4 }}>NEXT UP</div>}
-          <div className="mono" style={{ fontSize: 11, color: C.dim }}>{plannedSets(d)} sets · {p.mins} min</div>
+          <div className="mono" style={{ fontSize: 11, color: C.dim }}>{plannedSets(d)} sets · {minutes(d)} min</div>
         </div>
       </button>
     );
@@ -903,29 +1044,30 @@ function VTaperCoach() {
               V-TAPER <span style={{ color: C.amber }}>COACH</span>
             </div>
             <div className="mono" style={{ fontSize: 12, color: C.dim, marginTop: 5 }}>
-              WEEK {week}/8 · {phase}
+              THIS WEEK {weekCount}/{target} SESSIONS
             </div>
           </div>
           <div style={{ textAlign: "right" }}>
             <div className="mono" style={{ fontSize: 11, color: C.dim }}>TARGET</div>
             <div className="mono" style={{ fontSize: 13, fontWeight: 600 }}>
-              {GOAL.kg}<span style={{ color: C.faint }}>kg</span> · {GOAL.waist}<span style={{ color: C.faint }}>cm</span>
+              {goal.kg}<span style={{ color: C.faint }}>kg</span> · {goal.waist}<span style={{ color: C.faint }}>cm</span>
             </div>
             {cloud && (
               <div className="mono" data-testid="cloud-badge" style={{ fontSize: 10, fontWeight: 800, marginTop: 4, color: cloudView.color }}>{cloudView.short}</div>
             )}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 3, marginTop: 10 }}>
-          {[...Array(8)].map((_, i) => (
-            <div key={i} style={{ flex: 1, height: 4, borderRadius: 2, background: i < week ? (i >= 4 ? C.hot : C.amber) : C.border }} />
+        <div data-testid="week-bars" role="img" aria-label={`Sessions in the last eight weeks: ${recentWeeks.join(", ")}`} style={{ display: "flex", gap: 3, marginTop: 10 }}>
+          {recentWeeks.map((n, i) => (
+            <div key={i} style={{ flex: 1, height: 6, borderRadius: 3, background: C.border, overflow: "hidden" }}>
+              <div style={{ width: `${Math.min(1, n / target) * 100}%`, height: "100%", background: n >= target ? C.green : C.amber }} />
+            </div>
           ))}
         </div>
       </header>
 
       {tab === "today" && (
         <div className="screen-pad" style={{ paddingTop: 16, paddingBottom: 18 }}>
-          <GarminCard garmin={garmin} tk={tk} checkin={checkin} onCheckin={setCheckin} onCollect={collectGarmin} collecting={garminSyncing} syncStatus={garminSyncStatus} onRefresh={loadGarmin} refreshing={garminLoading} error={garminError} />
           <div
             data-testid="next-workout"
             onClick={() => openWorkout(defaultDay)}
@@ -944,10 +1086,10 @@ function VTaperCoach() {
             <div style={{ fontSize: 14, color: C.dim, marginTop: 4 }}>{hero.sub}</div>
             <div style={{ display: "flex", gap: 14, marginTop: 14 }}>
               <Stat label="SETS" value={plannedSets(defaultDay)} />
-              <Stat label="MIN" value={hero.mins} />
+              <Stat label="MIN" value={minutes(defaultDay)} />
               <Stat label="DONE" value={heroDone} color={heroDone > 0 ? C.green : undefined} />
               <div style={{ marginLeft: "auto", alignSelf: "center", background: C.amber, color: "#111", fontWeight: 700, fontSize: 13, padding: "10px 16px", borderRadius: 10 }}>
-                {heroDone ? (isComplete(defaultDay, heroDone) ? "REVIEW →" : "CONTINUE →") : "TRAIN →"}
+                {heroDone ? (heroFull ? "REVIEW →" : "CONTINUE →") : "TRAIN →"}
               </div>
             </div>
           </div>
@@ -958,15 +1100,12 @@ function VTaperCoach() {
             </div>
           )}
 
-          {week >= 5 && (
-            <div style={{ marginTop: 12, background: `${C.hot}14`, border: `1px solid ${C.hot}44`, borderRadius: 12, padding: "10px 14px", fontSize: 12.5, color: C.text }}>
-              <b style={{ color: C.hot }}>WEEK 5–8:</b> Readiness overrides intensification. Never exceed today's RPE shown above; skip rest-pause and drop sets unless GREEN.
-            </div>
-          )}
-
-          <SectionTitle>CHOOSE YOUR WORKOUT · {weekCount}/{WORKOUTS.length} DONE THIS WEEK</SectionTitle>
-          <div style={{ color: C.dim, fontSize: 13, lineHeight: 1.45, margin: "-4px 2px 10px" }}>Any workout, any day. The ones marked open are still owed this week.</div>
+          <SectionTitle>CHOOSE YOUR WORKOUT · {weekCount}/{target} DONE THIS WEEK</SectionTitle>
+          <div style={{ color: C.dim, fontSize: 13, lineHeight: 1.45, margin: "-4px 2px 10px" }}>{plan === PLANS.v3 ? "Any session, any day. Each one trains the whole body, so two in a busy week still covers everything." : "Any workout, any day. The ones marked open are still owed this week."}</div>
           {WORKOUTS.map(workoutRow)}
+
+          <SectionTitle>RECOVERY</SectionTitle>
+          <GarminCard garmin={garmin} tk={tk} checkin={checkin} onCheckin={setCheckin} onCollect={collectGarmin} collecting={garminSyncing} syncStatus={garminSyncStatus} onRefresh={loadGarmin} refreshing={garminLoading} error={garminError} />
 
           {!cloud && (
             <button data-testid="cloud-prompt" onClick={goToOnlineSave}
@@ -975,7 +1114,7 @@ function VTaperCoach() {
             </button>
           )}
 
-          <SectionTitle>NON-NEGOTIABLES</SectionTitle>
+          <SectionTitle>DAILY THREE</SectionTitle>
           {HABITS.map((h) => {
             const on = !!(state.habits[tk] && state.habits[tk][h.id]);
             return (
@@ -998,8 +1137,9 @@ function VTaperCoach() {
             );
           })}
 
-          <SectionTitle>MORNING CHECK-IN</SectionTitle>
+          <SectionTitle>WEIGH-IN AND MEASUREMENTS</SectionTitle>
           <BodyLogger onSave={addBody} last={lastBody} today={state.body.find((b) => b.d === tk)} />
+          <div data-testid="kg-note" style={{ fontSize: 12.5, color: C.dim, lineHeight: 1.5, margin: "8px 2px 0" }}>{kgNote}</div>
         </div>
       )}
 
@@ -1009,8 +1149,8 @@ function VTaperCoach() {
             {WORKOUTS.map((d) => {
               const p = PROGRAM[d];
               const active = d === activeDay;
-              const doneWk = !!(weekDone[d] && isComplete(d, weekDone[d]));
-              const mark = todayDone[d] ? "TODAY" : doneWk ? "✓ DONE" : weekDone[d] ? "PARTIAL" : "OPEN";
+              const doneWk = !!(weekDone[d] && weekDone[d].full);
+              const mark = todayDone[d] ? "TODAY" : doneWk ? "✓ DONE" : weekDone[d] ? "PARTIAL" : p.extra ? "EXTRA" : "OPEN";
               return (
                 <button key={d} data-testid={`pick-workout-${d}`} aria-pressed={active} aria-label={`${p.title}, ${mark.toLowerCase()}`}
                   onClick={() => { setSelDay(d); setOpenEx(null); }}
@@ -1031,7 +1171,7 @@ function VTaperCoach() {
           <div className="anton" style={{ fontSize: 28, lineHeight: 1.05 }}>{day.title}{day.priority ? " ⭐" : ""}</div>
           <div style={{ fontSize: 13, color: C.dim, marginBottom: 4 }}>{day.sub}</div>
           <div className="mono" style={{ fontSize: 11, color: C.faint }}>
-            {plannedSets(activeDay)} SETS · {day.mins} MIN
+            {plannedSets(activeDay)} SETS · {minutes(activeDay)} MIN
           </div>
           <div className="mono" data-testid="workout-status" style={{ fontSize: 11, fontWeight: 800, color: workoutStatus(activeDay).color, margin: "4px 0 14px" }}>
             {workoutStatus(activeDay).text}
@@ -1039,13 +1179,24 @@ function VTaperCoach() {
 
           <TrainingDose r={recovery} compact />
 
+          {canShorten(activeDay) && (
+            <button data-testid="short-toggle" onClick={toggleShort} aria-pressed={isShort}
+              style={{ width: "100%", textAlign: "left", borderRadius: 12, padding: "10px 14px", marginBottom: 14, background: isShort ? `${C.ice}1F` : C.card, border: `2px solid ${isShort ? C.ice : C.border}`, color: C.text }}>
+              <div style={{ fontSize: 14, fontWeight: 800, color: isShort ? C.ice : C.text }}>{isShort ? "\u2713 30-minute version is on" : "Short on time? Use the 30-minute version"}</div>
+              <div style={{ fontSize: 12, color: C.dim, marginTop: 3 }}>{isShort ? "Main lifts only. It still counts as a full session. Tap for the full version." : "Keeps the main lifts, drops the rest, and still counts."}</div>
+            </button>
+          )}
+
           {day.ex.map((ex, i) => {
-            const nSets = effSets(ex);
             const cur = (todayLog && todayLog.ex && todayLog.ex[i]) || [];
+            /* Never hide a set that already has something in it. */
+            const used = cur.reduce((m, s, si) => (s && (s.done || s.w || s.r) ? si + 1 : m), 0);
+            const nSets = Math.max(effSets(ex, activeDay, isShort), cur.some((s) => s && s.done) ? used : 0);
+            if (!nSets) return null;
             const last = lastEntry(activeDay, i);
             const prev = last ? last.sets : [];
-            const target = last ? nextTarget(ex, last.sets) : null;
-            const hold = target && recovery && recovery.level !== "GREEN";
+            const target = last ? nextTarget(ex, last.sets, daysBetween(last.date, tk)) : null;
+            const hold = target && !target.back && (level === "AMBER" || level === "RED");
             const doneCount = cur.filter((s) => s && s.done).length;
             const open = openEx === i;
             const complete = doneCount >= nSets && nSets > 0;
@@ -1060,15 +1211,15 @@ function VTaperCoach() {
                   <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
                     <div className="mono" style={{
                       flexShrink: 0, width: 38, height: 38, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center",
-                      background: complete ? C.green : ex.score === 10 ? C.amber : C.surface, color: complete || ex.score === 10 ? "#07100C" : C.text,
-                      fontWeight: 900, fontSize: complete ? 20 : 14, border: `1px solid ${complete ? C.green : ex.score === 10 ? C.amber : C.border}`,
-                    }}>{complete ? "\u2713" : ex.score}</div>
+                      background: complete ? C.green : ex.pri ? C.amber : C.surface, color: complete || ex.pri ? "#07100C" : C.text,
+                      fontWeight: 900, fontSize: complete ? 20 : 14, border: `1px solid ${complete ? C.green : ex.pri ? C.amber : C.border}`,
+                    }}>{complete ? "\u2713" : i + 1}</div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.25 }}>
-                        {ex.name} {ex.ecc && <span style={{ color: C.hot, fontSize: 11 }}>⚠ 3s ECC</span>}
+                        {ex.name}
                       </div>
                       <div className="mono" style={{ fontSize: 12, color: complete ? C.green : C.dim, marginTop: 4, lineHeight: 1.4 }}>
-                        {complete && !open ? `COMPLETE \u00b7 ${doneCount} SETS \u00b7 TAP TO REOPEN` : `${nSets} \u00d7 ${ex.reps}${week >= 5 && ex.lat ? " (+1 set)" : ""} \u00b7 ${ex.tempo}`}
+                        {complete && !open ? `COMPLETE \u00b7 ${doneCount} SETS \u00b7 TAP TO REOPEN` : `${nSets} \u00d7 ${ex.reps} \u00b7 ${ex.tempo}`}
                       </div>
                     </div>
                     <div style={{ textAlign: "right", alignSelf: "center" }}>
@@ -1099,7 +1250,7 @@ function VTaperCoach() {
                           {target && (
                             <div style={{ fontSize: 13, lineHeight: 1.45, marginTop: 8, color: C.text, fontWeight: 650 }}>
                               <span className="mono" style={{ fontSize: 11, fontWeight: 900, color: hold ? C.amber : target.up ? C.green : C.amber, marginRight: 6 }}>
-                                {hold ? "TODAY" : target.up ? "GO UP" : "NEXT"}
+                                {hold ? "TODAY" : target.back ? "EASE IN" : target.up ? "GO UP" : "NEXT"}
                               </span>
                               {hold ? `Readiness is ${recovery.level}: stay at or below last time's weights.` : target.text}
                             </div>
@@ -1173,18 +1324,27 @@ function VTaperCoach() {
       {tab === "progress" && (
         <div className="screen-pad" style={{ paddingTop: 18, paddingBottom: 18 }}>
           <div style={{ display: "flex", gap: 10 }}>
-            <BigStat label="WEIGHT" value={(lastBody && lastBody.kg) || GOAL.startKg} unit="kg" goal={GOAL.kg} start={GOAL.startKg} />
-            <BigStat label="WAIST" value={(lastBody && lastBody.waist) || GOAL.startWaist} unit="cm" goal={GOAL.waist} start={GOAL.startWaist} />
+            <BigStat label="WEIGHT" value={lastOf("kg")} unit="kg" goal={goal.kg} start={(series("kg")[0] || {}).kg} />
+            <BigStat label="WAIST" value={lastOf("waist")} unit="cm" goal={goal.waist} start={(series("waist")[0] || {}).waist} />
+          </div>
+          <div style={{ fontSize: 12.5, color: C.dim, lineHeight: 1.5, margin: "8px 2px 0" }}>{kgNote}</div>
+          <div data-testid="taper" style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: 14, marginTop: 10 }}>
+            <div className="mono" style={{ fontSize: 10, color: C.faint }}>V-TAPER RATIO · SHOULDERS ÷ WAIST</div>
+            {lastOf("sh") && lastOf("waist") ? (
+              <div className="anton" style={{ fontSize: 30, marginTop: 2 }}>{(lastOf("sh") / lastOf("waist")).toFixed(2)}</div>
+            ) : (
+              <div style={{ fontSize: 13, color: C.dim, lineHeight: 1.5, marginTop: 6 }}>Log shoulders and waist once every two weeks. This number is the goal itself: it rises when shoulders grow or the waist shrinks.</div>
+            )}
           </div>
 
           <SectionTitle>VISUAL PROGRESS</SectionTitle>
           <PhotoTracker photos={photos} onAdd={addProgressPhoto} onRemove={removeProgressPhoto} busy={photoBusy} error={photoError} />
 
-          <SectionTitle>WEIGHT — TARGET {GOAL.kg}KG</SectionTitle>
-          <Chart data={state.body.filter((b) => b.kg).map((b) => b.kg)} goal={GOAL.kg} color={C.amber} />
+          <SectionTitle>WEIGHT — TARGET {goal.kg}KG</SectionTitle>
+          <Chart data={series("kg").map((b) => b.kg)} goal={goal.kg} color={C.amber} />
 
-          <SectionTitle>WAIST — TARGET {GOAL.waist}CM</SectionTitle>
-          <Chart data={state.body.filter((b) => b.waist).map((b) => b.waist)} goal={GOAL.waist} color={C.ice} />
+          <SectionTitle>WAIST — TARGET {goal.waist}CM</SectionTitle>
+          <Chart data={series("waist").map((b) => b.waist)} goal={goal.waist} color={C.ice} />
 
           <SectionTitle>LOG ENTRY</SectionTitle>
           <BodyLogger onSave={addBody} last={lastBody} today={state.body.find((b) => b.d === tk)} />
@@ -1232,21 +1392,30 @@ function VTaperCoach() {
 
       {tab === "plan" && (
         <div className="screen-pad" style={{ paddingTop: 18, paddingBottom: 18 }}>
-          <SectionTitle>THE FIVE WORKOUTS — 4-EXPERT CONSENSUS v2.0</SectionTitle>
+          <SectionTitle>TRAINING PLAN</SectionTitle>
+          <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+            {[["v3", "3 FULL-BODY SESSIONS"], ["classic", "5-WORKOUT SPLIT"]].map(([id, label]) => {
+              const on = plan === PLANS[id];
+              return <button key={id} data-testid={`plan-${id}`} aria-pressed={on} onClick={() => { setSelDay(null); persist({ ...state, split: id }); }}
+                style={{ flex: 1, borderRadius: 11, border: `2px solid ${on ? C.amber : C.border}`, background: on ? `${C.amber}1F` : C.surface, color: on ? C.amber : C.dim, fontSize: 12, fontWeight: 900 }}>{label}</button>;
+            })}
+          </div>
           {WORKOUTS.map(workoutRow)}
-          <Rule t="Any workout, any day" d="Pick whichever session is open. Aim for all five each week and no more than three training days in a row. Rest days are walk + sauna." />
+          {plan === PLANS.v3
+            ? <Rule t="Three sessions a week, any days" d="A, B and C each train back, side delts, chest or shoulders, and legs. Three is the target, two still works. Leave a day between them when you can. Hotel counts as one of the three; Bonus is only for weeks when all three are done." />
+            : <Rule t="Any workout, any day" d="Pick whichever workout is open. This split only works if you make four or five sessions most weeks." />}
 
-          <SectionTitle>PHASES</SectionTitle>
-          <Rule t="Weeks 1–4 · Foundation" d="Use today's Garmin prescription. On GREEN, cap work at RPE 7–8 and keep 2–3 reps in reserve." />
-          <Rule t="Weeks 5–8 · Controlled progression" d="Readiness always overrides the phase. Add lateral-raise volume only on GREEN days; never chase failure." hot />
+          <SectionTitle>HOW TO PROGRESS</SectionTitle>
+          <Rule t="Fill the rep range, then add weight" d="When every set reaches the top of the range, go up one step. The app works this out from last time, even if it was in a different session." />
+          <Rule t="Stop one or two reps short of failure" d="Growth is about the same as going to failure, with less fatigue to recover from." />
+          <Rule t="After two weeks or more away" d="Start about 10% lighter and build back over two sessions. The app shows the weight." />
+          <Rule t="Breathe out on every hard rep" d="Holding your breath under load sends blood pressure up sharply." />
 
-          <SectionTitle>RULES</SectionTitle>
-          <Rule t="3-sec eccentric on ALL lateral raises" d="~45s time-under-tension per set. This is where the caps grow." />
-          <Rule t="Cortisol-aware guardrail" d="Garmin cannot measure cortisol. Stress, HRV, sleep and your symptom check-in are conservative proxies; your clinician's advice overrides the app." />
-          <Rule t="Morning training" d="Hydrate first. Do not force a hard fasted session or extra caffeine when you feel wired, drained, dizzy or unwell." />
-          <Rule t="No flat pressing, no heavy obliques, zero calves" d="Upper chest shelf only. Nothing that thickens the waist. Calves eliminated by consensus." />
-          <Rule t="Macros" d="2000–2100 kcal · 200g protein · 150–180g carbs · 55–65g fat." />
-          <Rule t="Sleep 7h+" d="Garmin-tracked. Magnesium glycinate before bed." />
+          <SectionTitle>WHAT MAKES THE V</SectionTitle>
+          <Rule t="Side delts and lats first" d="They come early in every session and keep their sets on tired days." />
+          <Rule t="The waist comes from food" d="About 500 kcal a day below what Garmin says you burn, 170–200 g protein, aiming to lose 0.4–0.7 kg a week. Ab work and vacuums do not remove waist fat." />
+          <Rule t="Asleep before midnight" d="Seven hours or more. Protect this before adding any training." />
+          <Rule t="When to stop" d="Chest pain, faintness, unusual breathlessness or a swollen calf: stop and get medical help. Your clinician's advice overrides the app." hot />
 
           <div id="online-save" style={{ scrollMarginTop: 120 }}>
             <SectionTitle>ONLINE SAVE</SectionTitle>
@@ -1255,11 +1424,8 @@ function VTaperCoach() {
 
           <SectionTitle>SETTINGS</SectionTitle>
           <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
-            <label style={{ fontSize: 12, color: C.dim, display: "block", marginBottom: 6 }}>Program start date (Week 1 Monday)</label>
-            <input type="date" value={state.startDate}
-              onChange={(e) => persist({ ...state, startDate: e.target.value })}
-              style={{ ...inp(false), width: "100%", colorScheme: "dark" }} />
-            <label style={{ fontSize: 12, color: C.dim, display: "block", margin: "14px 0 6px" }}>Rest timer (seconds)</label>
+            <GoalEditor goal={goal} onSave={(g) => { persist({ ...state, goal: { ...(state.goal || {}), ...g } }); setToast("Targets saved"); setTimeout(() => setToast(null), 1800); }} />
+            <label style={{ fontSize: 12, color: C.dim, display: "block", margin: "14px 0 6px" }}>Rest timer (seconds). Heavy lifts get at least 120.</label>
             <div style={{ display: "flex", gap: 8 }}>
               {[60, 90, 120, 150].map((s) => (
                 <button key={s} onClick={() => persist({ ...state, restSec: s })} className="mono"
@@ -1372,7 +1538,7 @@ function GarminCard({ garmin, tk, checkin, onCheckin, onCollect, collecting, syn
   return (
     <>
       <div data-testid="manual-garmin-sync" style={{ background: `${C.amber}12`, border: `2px solid ${C.amber}`, borderRadius: 16, padding: 14, marginBottom: 12 }}>
-        <div className="mono" style={{ fontSize: 12, color: C.amber, fontWeight: 900, letterSpacing: .7 }}>GARMIN — WHEN YOU WAKE</div>
+        <div className="mono" style={{ fontSize: 12, color: C.amber, fontWeight: 900, letterSpacing: .7 }}>GARMIN — OPTIONAL, WHEN YOU WAKE</div>
         <div style={{ color: C.text, fontSize: 14, lineHeight: 1.45, marginTop: 6, fontWeight: 700 }}>One tap collects fresh sleep and recovery data wherever you are.</div>
         <button data-testid="collect-garmin-now" onClick={onCollect} disabled={collecting}
           style={{ width: "100%", minHeight: 62, borderRadius: 12, marginTop: 11, background: collecting ? C.border : C.amber, color: collecting ? C.dim : "#111", border: 0, fontSize: 16, fontWeight: 900 }}>
@@ -1390,7 +1556,7 @@ function GarminCard({ garmin, tk, checkin, onCheckin, onCollect, collecting, syn
 
       <div style={{ background: C.card, border: `2px solid ${C.border}`, borderRadius: 16, padding: 14, marginBottom: 12 }}>
         <div className="mono" style={{ fontSize: 12, color: C.text, fontWeight: 900, letterSpacing: .6 }}>HOW DO YOU FEEL?</div>
-        <div style={{ color: C.dim, fontSize: 13, lineHeight: 1.4, marginTop: 4 }}>Choose WIRED / DRAINED whenever in doubt. It automatically reduces today's dose.</div>
+        <div style={{ color: C.dim, fontSize: 13, lineHeight: 1.4, marginTop: 4 }}>Choose WIRED / DRAINED whenever in doubt. It shortens today's session.</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 7, marginTop: 10 }}>
           {[["calm", "CALM"], ["normal", "NORMAL"], ["wired", "WIRED /\nDRAINED"]].map(([id, label]) => {
             const active = checkin === id;
@@ -1417,7 +1583,7 @@ function GarminCard({ garmin, tk, checkin, onCheckin, onCollect, collecting, syn
             <M l="BATTERY" v={garmin.body_battery} u="" />
             <M l="STRESS" v={garmin.stress} u="" />
           </div>
-        ) : <div style={{ color: C.dim, fontSize: 13, marginTop: 8 }}>Run the Garmin sync or train conservatively.</div>}
+        ) : <div style={{ color: C.dim, fontSize: 13, marginTop: 8 }}>No reading. Train by feel.</div>}
         {garmin && garmin.weight_kg != null && !stale && (
           <div className="mono" style={{ fontSize: 11, color: C.green, marginTop: 9, fontWeight: 800 }}>✓ SCALE WEIGHT {garmin.weight_kg}KG AUTO-LOGGED</div>
         )}
@@ -1441,7 +1607,14 @@ function Stat({ label, value, color }) {
 }
 
 function BigStat({ label, value, unit, goal, start }) {
-  const pct = Math.max(0, Math.min(1, (start - value) / (start - goal)));
+  if (value == null) return (
+    <div style={{ flex: 1, background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: 14 }}>
+      <div className="mono" style={{ fontSize: 10, color: C.faint }}>{label}</div>
+      <div style={{ fontSize: 13, color: C.dim, marginTop: 8 }}>Not logged yet</div>
+      <div className="mono" style={{ fontSize: 10.5, color: C.dim, marginTop: 5 }}>goal {goal}{unit}</div>
+    </div>
+  );
+  const pct = start > goal ? Math.max(0, Math.min(1, (start - value) / (start - goal))) : value <= goal ? 1 : 0;
   const toGo = (value - goal).toFixed(1);
   return (
     <div style={{ flex: 1, background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: 14 }}>
@@ -1684,20 +1857,45 @@ function CloudCard({ cloud, view, onConnect, onSave, onOff }) {
 function BodyLogger({ onSave, last, today }) {
   const [kg, setKg] = useState("");
   const [waist, setWaist] = useState("");
+  const [sh, setSh] = useState("");
   return (
     <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 14 }}>
       <div style={{ display: "flex", gap: 8 }}>
-        <input inputMode="decimal" placeholder={today && today.kg ? `${today.kg} kg \u2713` : last && last.kg ? `${last.kg} kg` : "kg"} value={kg}
-          onChange={(e) => setKg(e.target.value)} style={inp(false)} />
-        <input inputMode="decimal" placeholder={today && today.waist ? `${today.waist} cm \u2713` : last && last.waist ? `${last.waist} cm` : "waist cm"} value={waist}
-          onChange={(e) => setWaist(e.target.value)} style={inp(false)} />
-        <button onClick={() => { onSave(kg, waist); setKg(""); setWaist(""); }}
-          style={{ flexShrink: 0, padding: "0 18px", height: 52, borderRadius: 10, background: C.amber, color: "#111", border: "none", fontWeight: 800, fontSize: 13 }}>
+        <input inputMode="decimal" placeholder={today && today.kg ? `${today.kg} kg \u2713` : last && last.kg ? `${last.kg} kg` : "kg"} aria-label="Weight in kg" value={kg}
+          onChange={(e) => setKg(e.target.value)} style={{ ...inp(false), fontSize: 15 }} />
+        <input inputMode="decimal" placeholder={today && today.waist ? `${today.waist} cm \u2713` : last && last.waist ? `${last.waist} cm` : "waist"} aria-label="Waist in cm" value={waist}
+          onChange={(e) => setWaist(e.target.value)} style={{ ...inp(false), fontSize: 15 }} />
+        <input inputMode="decimal" placeholder={today && today.sh ? `${today.sh} cm \u2713` : last && last.sh ? `${last.sh} cm` : "shoulders"} aria-label="Shoulders in cm" value={sh}
+          onChange={(e) => setSh(e.target.value)} style={{ ...inp(false), fontSize: 13, padding: "0 2px" }} />
+        <button onClick={() => { onSave(kg, waist, sh); setKg(""); setWaist(""); setSh(""); }}
+          style={{ flexShrink: 0, padding: "0 14px", height: 52, borderRadius: 10, background: C.amber, color: "#111", border: "none", fontWeight: 800, fontSize: 13 }}>
           LOG
         </button>
       </div>
-      <div style={{ fontSize: 11, color: C.faint, marginTop: 8 }}>Weigh in fasted, same time each morning. Waist at navel, relaxed.</div>
+      <div style={{ fontSize: 11, color: C.faint, marginTop: 8 }}>Weigh in fasted in the morning. Waist at the navel, relaxed. Shoulders around the widest point, arms down.</div>
     </div>
+  );
+}
+
+function GoalEditor({ goal, onSave }) {
+  const [kg, setKg] = useState("");
+  const [waist, setWaist] = useState("");
+  const save = () => {
+    const g = {};
+    if (num(kg) >= 40 && num(kg) <= 200) g.kg = num(kg);
+    if (num(waist) >= 50 && num(waist) <= 180) g.waist = num(waist);
+    if (Object.keys(g).length) onSave(g);
+    setKg(""); setWaist("");
+  };
+  return (
+    <>
+      <div style={{ fontSize: 12, color: C.dim, marginBottom: 6 }}>Targets: weight (kg) and waist (cm)</div>
+      <div style={{ display: "flex", gap: 8 }}>
+        <input data-testid="goal-kg" inputMode="decimal" aria-label="Target weight in kg" placeholder={`${goal.kg} kg`} value={kg} onChange={(e) => setKg(e.target.value)} style={inp(false)} />
+        <input data-testid="goal-waist" inputMode="decimal" aria-label="Target waist in cm" placeholder={`${goal.waist} cm`} value={waist} onChange={(e) => setWaist(e.target.value)} style={inp(false)} />
+        <button data-testid="goal-save" onClick={save} style={{ flexShrink: 0, padding: "0 16px", height: 52, borderRadius: 10, background: C.amber, color: "#111", border: "none", fontWeight: 800, fontSize: 13 }}>SAVE</button>
+      </div>
+    </>
   );
 }
 
