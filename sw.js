@@ -1,4 +1,4 @@
-const CACHE = "vtaper-v7-flexible-workouts";
+const CACHE = "vtaper-v8-program-v3";
 const CORE = [
   "./",
   "./index.html",

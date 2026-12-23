@@ -122,19 +122,36 @@ Good to know:
 - Photos are never committed to GitHub, written to `garmin.json`, or uploaded by the app.
 - Removing site data or uninstalling the PWA can delete the private copies, so keep originals in Samsung Gallery or Secure Folder.
 
-## Choosing a workout
-- The five workouts (Push, Pull, Legs + Core, Shoulder Cap + Back, Arms + Delt Blast) are no
-  longer tied to weekdays. Pick any of them on any day from **Today** or the **Train** tab.
-- Each one shows whether it is done, partly done or still open this week (Monday to Sunday).
-  "Next up" is the workout you have gone longest without.
-- Every exercise shows the weights and reps from the last time you did that workout, with a
-  note on whether to stay or go up. Tap a session under **Progress -> Session History** to see
-  its full weights.
+## Training plan
+- Three full-body sessions (A, B, C), any day of the week. Each trains back, side delts, chest or
+  shoulders, and legs, so a missed session never leaves a muscle untrained. **Hotel** (dumbbells and a
+  bench) counts as one of the three. **Bonus** is for weeks when all three are done.
+- Every session has a 30-minute version that keeps the main lifts and still counts.
+- "Last time" weights follow the exercise, not the workout, so they carry over between sessions and
+  from the earlier five-workout split. After two weeks away the app suggests a lighter start.
+- **Plan -> Training plan** switches back to the five-workout split. History is kept either way.
+- The bars at the top show sessions per week for the last eight weeks against the target.
+- Log shoulders and waist under **Weigh-in and measurements** to see the V-taper ratio.
+- Targets are set under **Plan -> Settings**.
+
+## Online save
+- **Plan -> Online save**: choose a passcode (8+ characters) and tap **Turn on online save**.
+  Sessions, weights, habits and weigh-ins are then saved online after every change.
+- On a new phone, install the app and turn on online save with the same passcode: the history
+  is restored and joined with anything already on that phone.
+- The data lives in the Supabase project `vtaper-coach` (not in this repo). It can only be read
+  or written with the passcode; five wrong passcodes lock it for 15 minutes. The last saved
+  state of each day is kept for 60 days as a safety net.
+- Photos are not saved online; they stay on the phone.
+- `online-save/setup.sql` is the one-time database setup. `.github/workflows/online-save-keepalive.yml`
+  pings the store every two days so the free-tier project is not paused for inactivity.
 
 Readiness logic:
-- GREEN: full session as programmed
-- AMBER: drop a set from non-priority lifts, keep all lateral volume
-- RED:   walk + sauna only, or light laterals-only
+- GREEN: every planned set, one or two reps in reserve
+- AMBER: one set less on everything except side delts
+- RED: a walk is the better choice; otherwise main lifts only, two easy sets each
+- BY FEEL: no reading from last night, so train as planned
+One bad reading gives AMBER; it takes two for RED. Body Battery is the charge at wake-up.
 
 ## Notes
 - PRIVACY: the repo is public (required for free GitHub Pages), so
